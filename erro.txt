@@ -1,0 +1,5 @@
+npm error code EJSONPARSE
+npm error JSON.parse Invalid package.json: JSONParseError: Expected ',' or '}' after property value in JSON at position 131 (line 7 column 19) while parsing near "...\r\n    \"test\":\"jest\" \"echo \\\"Error: no te..."
+npm error JSON.parse Failed to parse JSON data.
+npm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.
+npm error A complete log of this run can be found in: C:\Users\miguel\AppData\Local\npm-cache\_logs\2026-12-08T03_35_57_643Z-debug-0.log

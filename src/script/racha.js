@@ -4,7 +4,9 @@ import {
     calcularGorjeta,
     formatarReais,
     lerValor,
-    lerPessoas
+    lerPessoas,
+    somarItens,
+    dividirConta
 } from '../regras/conta.js';
 
 import pc from 'picocolors';
@@ -17,16 +19,11 @@ console.log('Itens na conta:', conta.itens.length);
 
 console.table(conta.itens);
 
-const subtotal = conta.itens.reduce(
-    (total, item) => total + item.preco * item.quantidade,
-    0
-);
-
 const argumentos = process.argv.slice(2);
 
 const subtotalCentavos = argumentos.length >= 1
     ? lerValor(argumentos[0])
-    : paraCentavos(subtotal);
+    : somarItens(conta.itens);
 
 const pessoas = argumentos.length >= 2
     ? lerPessoas(argumentos[1])
@@ -49,9 +46,11 @@ if (subtotalCentavos === null) {
     console.log(`Gorjeta (${conta.gorjeta}%):`, formatarReais(gorjetaCentavos));
     console.log('Total:', formatarReais(totalCentavos));
 
-    const parte = Math.floor(totalCentavos / pessoas);
-    const sobra = totalCentavos % pessoas;
+    const partes = dividirConta(totalCentavos, pessoas);
 
-    console.log('Cada pessoa paga:', formatarReais(parte));
-    console.log('Centavos que sobram:', sobra);
+    console.log('\nParte de cada pessoa:');
+
+    for (let i = 0; i < partes.length; i++) {
+        console.log(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
+    }
 }

@@ -32,4 +32,28 @@ export function lerValor(texto) {
     }
 
     return pessoas;
+}export function somarItens(itens) {
+    let total = 0;
+
+    for (const item of itens) {
+        total += paraCentavos(item.preco) * item.quantidade;
+    }
+
+    return total;
+}
+
+export function dividirConta(totalCentavos, pessoas) {
+    const valorBase = Math.floor(totalCentavos / pessoas);
+    const sobra = totalCentavos % pessoas;
+    const partes = [];
+
+    for (let i = 0; i < pessoas; i++) {
+        if (i < sobra) {
+            partes.push(valorBase + 1);
+        } else {
+            partes.push(valorBase);
+        }
+    }
+
+    return partes;
 }
