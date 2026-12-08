@@ -23,9 +23,9 @@ describe('Testes das funções da conta', () => {
   });
 
   test.each([
-    [1000, 'R$ 10.00'],
-    [2550, 'R$ 25.50'],
-    [18750, 'R$ 187.50']
+    [1000, 'R$ 10,00'],
+    [2550, 'R$ 25,50'],
+    [18750, 'R$ 187,50']
   ])('formatarReais(%s) deve retornar %s', (centavos, esperado) => {
     expect(formatarReais(centavos)).toBe(esperado);
   });
