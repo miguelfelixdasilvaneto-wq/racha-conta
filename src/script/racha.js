@@ -55,7 +55,7 @@ function mostrarTotalDoItem(preco, quantidade) {
 
 const a = totalDoItem(14.5, 2);
 const b = mostrarTotalDoItem(14.5, 2);
-console.log(a, b);
+console.log(a, b)
 
 
 const refri = totalDoItem(14.5, 2);
