@@ -1,7 +1,9 @@
 import {
   paraCentavos,
   calcularGorjeta,
-  formatarReais
+  formatarReais,
+  lerValor,
+  lerPessoas
 } from './conta.js';
 
 describe('Testes das funções da conta', () => {
@@ -29,5 +31,21 @@ describe('Testes das funções da conta', () => {
   ])('formatarReais(%s) deve retornar %s', (centavos, esperado) => {
     expect(formatarReais(centavos)).toBe(esperado);
   });
-
+test.each([
+  ['R$ 187,50', 18750],
+  ['187,5', 18750],
+  ['187.50', 18750],
+  ['abc', null]
+])('lerValor(%s) deve retornar %s', (texto, esperado) => {
+  expect(lerValor(texto)).toBe(esperado);
+});test.each([
+  ['4', 4],
+  ['1', 1],
+  ['0', null],
+  ['-2', null],
+  ['abc', null],
+  ['2.5', null]
+])('lerPessoas(%s) deve retornar %s', (texto, esperado) => {
+  expect(lerPessoas(texto)).toBe(esperado);
+});
 });

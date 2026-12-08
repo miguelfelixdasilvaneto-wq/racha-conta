@@ -24,4 +24,12 @@ export function lerValor(texto) {
     }
 
     return paraCentavos(numero);
+}export function lerPessoas(texto) {
+    const pessoas = Number(texto);
+
+    if (!Number.isInteger(pessoas) || pessoas <= 0) {
+        return null;
+    }
+
+    return pessoas;
 }

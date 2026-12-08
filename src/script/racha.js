@@ -3,7 +3,8 @@ import {
     paraCentavos,
     calcularGorjeta,
     formatarReais,
-    lerValor
+    lerValor,
+    lerPessoas
 } from '../regras/conta.js';
 
 import pc from 'picocolors';
@@ -12,7 +13,6 @@ const texto = fs.readFileSync('src/data/conta.json', 'utf-8');
 const conta = JSON.parse(texto);
 
 console.log(pc.yellow('Racha-conta:'), conta.restaurante);
-console.log('Pessoas na mesa:', conta.pessoas);
 console.log('Itens na conta:', conta.itens.length);
 
 console.table(conta.itens);
@@ -22,31 +22,36 @@ const subtotal = conta.itens.reduce(
     0
 );
 
-// Valor digitado no terminal
-const valorDigitado = process.argv.slice(2).join(' ');
+const argumentos = process.argv.slice(2);
 
-const subtotalCentavos = valorDigitado
-    ? lerValor(valorDigitado)
+const subtotalCentavos = argumentos.length >= 1
+    ? lerValor(argumentos[0])
     : paraCentavos(subtotal);
 
-const gorjetaCentavos = calcularGorjeta(
-    subtotalCentavos,
-    conta.gorjeta
-);
+const pessoas = argumentos.length >= 2
+    ? lerPessoas(argumentos[1])
+    : lerPessoas(String(conta.pessoas));
 
-const totalCentavos = subtotalCentavos + gorjetaCentavos;
+if (subtotalCentavos === null) {
+    console.log(pc.red('Erro: valor digitado inválido.'));
+} else if (pessoas === null) {
+    console.log(pc.red('Erro: quantidade de pessoas inválida.'));
+} else {
+    const gorjetaCentavos = calcularGorjeta(
+        subtotalCentavos,
+        conta.gorjeta
+    );
 
-console.log('Subtotal:', formatarReais(subtotalCentavos));
+    const totalCentavos = subtotalCentavos + gorjetaCentavos;
 
-console.log(
-    `Gorjeta (${conta.gorjeta}%):`,
-    formatarReais(gorjetaCentavos)
-);
+    console.log('Pessoas na mesa:', pessoas);
+    console.log('Subtotal:', formatarReais(subtotalCentavos));
+    console.log(`Gorjeta (${conta.gorjeta}%):`, formatarReais(gorjetaCentavos));
+    console.log('Total:', formatarReais(totalCentavos));
 
-console.log('Total:', formatarReais(totalCentavos));
+    const parte = Math.floor(totalCentavos / pessoas);
+    const sobra = totalCentavos % pessoas;
 
-const parte = Math.floor(totalCentavos / conta.pessoas);
-const sobra = totalCentavos % conta.pessoas;
-
-console.log('Cada pessoa paga:', formatarReais(parte));
-console.log('Centavos que sobram:', sobra);
+    console.log('Cada pessoa paga:', formatarReais(parte));
+    console.log('Centavos que sobram:', sobra);
+}
