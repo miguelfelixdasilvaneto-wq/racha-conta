@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racha Conta</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>🍕 Racha Conta</h1>
+        <p>Divida a conta do restaurante de forma fácil!</p>
+
+        <section class="card">
+            <h2 id="restaurante">Carregando restaurante...</h2>
+
+            <label for="valor">Valor da conta (R$)</label>
+            <input type="text" id="valor" placeholder="Ex: 187,50">
+
+            <label for="pessoas">Quantidade de pessoas</label>
+            <input type="number" id="pessoas" min="1" placeholder="Ex: 4">
+
+            <button id="calcular">Calcular conta</button>
+
+            <p id="mensagem"></p>
+            <div id="resultado"></div>
+        </section>
+    </main>
+
+    <script type="module" src="/src/script/app.js"></script>
+</body>
+</html>

@@ -6,7 +6,8 @@ import {
     lerValor,
     lerPessoas,
     somarItens,
-    dividirConta
+    dividirConta,
+    montarRecibo
 } from '../regras/conta.js';
 
 import pc from 'picocolors';
@@ -40,17 +41,16 @@ if (subtotalCentavos === null) {
     );
 
     const totalCentavos = subtotalCentavos + gorjetaCentavos;
-
-    console.log('Pessoas na mesa:', pessoas);
-    console.log('Subtotal:', formatarReais(subtotalCentavos));
-    console.log(`Gorjeta (${conta.gorjeta}%):`, formatarReais(gorjetaCentavos));
-    console.log('Total:', formatarReais(totalCentavos));
-
     const partes = dividirConta(totalCentavos, pessoas);
 
-    console.log('\nParte de cada pessoa:');
+    const recibo = montarRecibo({
+        restaurante: conta.restaurante,
+        subtotal: subtotalCentavos,
+        gorjeta: gorjetaCentavos,
+        total: totalCentavos,
+        pessoas,
+        partes
+    });
 
-    for (let i = 0; i < partes.length; i++) {
-        console.log(`Pessoa ${i + 1}: ${formatarReais(partes[i])}`);
-    }
+    console.log('\n' + recibo);
 }

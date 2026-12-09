@@ -1,12 +1,13 @@
 {
   "name": "racha-conta",
   "version": "1.0.0",
-  "description": "",
+  "description": "Aplicação para dividir contas de restaurante",
   "main": "index.js",
   "scripts": {
-  "racha": "node src/script/racha.js",
-  "test": "jest"
-}, 
+    "racha": "node src/script/racha.js",
+    "test": "jest",
+    "dev": "vite"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -18,6 +19,7 @@
     "@babel/core": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
     "babel-jest": "^30.5.2",
-    "jest": "^30.5.2"
+    "jest": "^30.5.2",
+    "vite": "^7.0.0"
   }
 }

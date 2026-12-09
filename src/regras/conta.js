@@ -56,4 +56,35 @@ export function dividirConta(totalCentavos, pessoas) {
     }
 
     return partes;
+}export function formatarDataHora(data = new Date()) {
+    return data.toLocaleString('pt-BR');
+}
+
+export function montarRecibo({
+    restaurante,
+    subtotal,
+    gorjeta,
+    total,
+    pessoas,
+    partes,
+    data = new Date()
+}) {
+    let recibo = '';
+
+    recibo += '===== RECIBO =====\n';
+    recibo += `${restaurante}\n`;
+    recibo += `Data: ${formatarDataHora(data)}\n`;
+    recibo += `Subtotal: ${formatarReais(subtotal)}\n`;
+    recibo += `Gorjeta: ${formatarReais(gorjeta)}\n`;
+    recibo += `Total: ${formatarReais(total)}\n`;
+    recibo += `Pessoas: ${pessoas}\n`;
+    recibo += '\nDivisão:\n';
+
+    for (let i = 0; i < partes.length; i++) {
+        recibo += `Pessoa ${i + 1}: ${formatarReais(partes[i])}\n`;
+    }
+
+    recibo += '==================';
+
+    return recibo;
 }
